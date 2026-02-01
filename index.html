@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eDS Pro - Hospital Integrated System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8FAFC; overflow: hidden; color: #1E293B; }
+        .sidebar-teal { background: linear-gradient(180deg, #2D7A78 0%, #1F4D4C 100%); }
+        .nav-active { background: rgba(255, 255, 255, 0.15); border-left: 4px solid #4FD1C5; font-weight: 700; color: white !important; }
+        .hidden-section { display: none !important; }
+        .card-ui { background: white; border-radius: 32px; border: 1px solid #EDF2F7; box-shadow: 0 4px 20px -2px rgba(0,0,0,0.03); }
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #E2E8F0; border-radius: 10px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 0.4s ease-out; }
+    </style>
+</head>
+<body class="flex h-screen w-full">
+
+    <div id="loginPage" class="fixed inset-0 z-[500] sidebar-teal flex items-center justify-center p-6">
+        <div class="bg-white w-full max-w-md rounded-[48px] p-12 shadow-2xl animate-fade">
+            <div class="text-center mb-10">
+                <div class="text-5xl font-black text-teal-600 tracking-tighter italic mb-2">eDS</div>
+                <h2 class="text-2xl font-bold">Portal Terintegrasi</h2>
+                <p class="text-slate-400 text-sm">Silahkan login untuk akses klinis</p>
+            </div>
+            <div class="bg-teal-50 p-4 rounded-3xl mb-6 text-[11px] text-teal-800 border border-teal-100">
+                <p class="font-black mb-1">DEMO AKSES:</p>
+                <p>User: <b>dokter_budi</b> (Dokter) / Pass: <b>123456</b></p>
+            </div>
+            <form id="loginForm" class="space-y-4">
+                <input type="text" id="username" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-teal-500" placeholder="Username">
+                <input type="password" id="password" required class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-teal-500" placeholder="Password">
+                <button type="submit" class="w-full py-4 bg-teal-600 text-white rounded-2xl font-black text-lg hover:bg-teal-700 transition-all">MASUK SISTEM</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="mainApp" class="hidden-section flex w-full h-full">
+        
+        <aside class="w-72 sidebar-teal text-white flex flex-col shrink-0">
+            <div class="p-10">
+                <div class="text-4xl font-black italic tracking-tighter">eDS</div>
+                <div class="h-1 w-10 bg-teal-400 mt-2 rounded-full"></div>
+            </div>
+            
+            <nav id="sidebarNav" class="flex-1 px-4 space-y-2">
+                </nav>
+
+            <div class="p-8 border-t border-white/10 bg-black/5">
+                <div class="flex items-center gap-4">
+                    <div id="uInitial" class="w-10 h-10 bg-teal-400 rounded-xl flex items-center justify-center font-black text-teal-900 uppercase">?</div>
+                    <div>
+                        <p id="uName" class="font-bold text-xs truncate w-32 uppercase"></p>
+                        <p id="uRole" class="text-[9px] opacity-60 font-black tracking-widest uppercase"></p>
+                    </div>
+                </div>
+                <button onclick="location.reload()" class="mt-4 text-[10px] font-black text-red-300 hover:text-white transition-all uppercase tracking-widest">
+                    <i class="fa-solid fa-power-off mr-2"></i> Keluar
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header class="h-20 bg-white border-b border-slate-100 flex items-center justify-between px-10">
+                <div>
+                    <h2 id="viewTitle" class="text-xl font-black text-slate-800">Dashboard</h2>
+                </div>
+                <div class="flex items-center gap-6">
+                    <p id="clock" class="text-sm font-bold text-slate-500"></p>
+                    <div class="w-10 h-10 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-center text-slate-300">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-10 custom-scroll">
+                
+                <section id="view-dashboard" class="animate-fade space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="card-ui p-6">
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Antrian Hari Ini</p>
+                            <div class="flex justify-between items-end">
+                                <span class="text-4xl font-black text-teal-600">62</span>
+                                <span class="text-[10px] font-bold text-teal-500 px-2 py-0.5 bg-teal-50 rounded-full">+12%</span>
+                            </div>
+                        </div>
+                        <div class="card-ui p-6 border-l-4 border-l-blue-500">
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Kunjungan</p>
+                            <span class="text-4xl font-black text-blue-600">94</span>
+                        </div>
+                        <div class="md:col-span-2 card-ui p-6 bg-teal-900 text-white relative overflow-hidden">
+                            <div class="relative z-10">
+                                <p class="text-[10px] font-black text-teal-400 uppercase tracking-widest mb-4">Statistik Penyakit (ICD-10)</p>
+                                <div class="space-y-3">
+                                    <div>
+                                        <div class="flex justify-between text-[10px] font-bold mb-1"><span>D25.9 - Myoma Uteri</span><span>85%</span></div>
+                                        <div class="w-full bg-white/10 h-1.5 rounded-full"><div class="bg-teal-400 h-full rounded-full" style="width: 85%"></div></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-[10px] font-bold mb-1"><span>J18.9 - Pneumonia</span><span>42%</span></div>
+                                        <div class="w-full bg-white/10 h-1.5 rounded-full"><div class="bg-blue-400 h-full rounded-full" style="width: 42%"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 card-ui p-8">
+                            <h3 class="font-black text-slate-800 mb-6">Analisis Pertumbuhan Pasien</h3>
+                            <div class="flex items-end gap-3 h-48 px-4">
+                                <div class="flex-1 bg-slate-50 hover:bg-teal-100 transition-all rounded-t-2xl h-[40%]"></div>
+                                <div class="flex-1 bg-slate-50 hover:bg-teal-100 transition-all rounded-t-2xl h-[60%]"></div>
+                                <div class="flex-1 bg-teal-600 rounded-t-2xl h-[100%] shadow-lg shadow-teal-100"></div>
+                                <div class="flex-1 bg-slate-50 hover:bg-teal-100 transition-all rounded-t-2xl h-[75%]"></div>
+                                <div class="flex-1 bg-slate-50 hover:bg-teal-100 transition-all rounded-t-2xl h-[50%]"></div>
+                            </div>
+                            <div class="flex justify-between px-2 mt-4 text-[10px] font-black text-slate-400 uppercase">
+                                <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span>
+                            </div>
+                        </div>
+                        <div class="card-ui p-8 bg-slate-50">
+                            <h3 class="font-black text-slate-800 mb-6">Aktivitas Terakhir</h3>
+                            <div class="space-y-6">
+                                <div class="flex gap-4">
+                                    <div class="w-2 h-2 mt-1.5 rounded-full bg-teal-500"></div>
+                                    <div class="text-xs">
+                                        <p class="font-bold">eDS Selesai</p>
+                                        <p class="text-slate-400">Tn. Slamet Rahardjo</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-2 h-2 mt-1.5 rounded-full bg-blue-500"></div>
+                                    <div class="text-xs">
+                                        <p class="font-bold">Registrasi Baru</p>
+                                        <p class="text-slate-400">Ny. Aminah</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-queue" class="hidden-section animate-fade space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xl font-black text-slate-800">Antrian Pasien Hari Ini</h3>
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="Cari Pasien..." class="px-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-teal-500 outline-none w-64">
+                            <button class="bg-teal-600 text-white px-4 py-2 rounded-xl text-xs font-bold">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="card-ui overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100">
+                                <tr>
+                                    <th class="px-8 py-5">No. Antrian</th>
+                                    <th class="px-8 py-5">No. RM</th>
+                                    <th class="px-8 py-5">Nama Pasien</th>
+                                    <th class="px-8 py-5">Unit Pelayanan</th>
+                                    <th class="px-8 py-5">Status</th>
+                                    <th class="px-8 py-5 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queueTable" class="text-sm font-bold text-slate-700 divide-y divide-slate-50">
+                                </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="view-eds" class="hidden-section animate-fade max-w-5xl mx-auto">
+                    <div class="card-ui overflow-hidden shadow-2xl">
+                        <div class="bg-slate-50 p-8 border-b border-slate-100 flex justify-between items-center">
+                            <div>
+                                <h2 class="text-2xl font-black text-slate-800">Electronic Discharge Summary</h2>
+                                <p class="text-[10px] font-bold text-teal-600 uppercase tracking-widest mt-1">Formulir Ringkasan Pasien Keluar</p>
+                            </div>
+                            <div class="flex bg-white p-1 rounded-2xl border border-slate-200 shadow-sm">
+                                <button onclick="toggleLang('med')" id="lMed" class="px-4 py-2 text-[10px] font-black bg-teal-600 text-white rounded-xl transition-all">CLINICIAN VIEW</button>
+                                <button onclick="toggleLang('pat')" id="lPat" class="px-4 py-2 text-[10px] font-black text-slate-400 rounded-xl transition-all">PATIENT VIEW</button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-10 space-y-10">
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 bg-slate-50 p-6 rounded-[24px]">
+                                <div><label class="text-[10px] font-black text-slate-400 uppercase">No. RM</label><p class="font-black text-slate-800">20-22-28</p></div>
+                                <div class="md:col-span-2"><label class="text-[10px] font-black text-slate-400 uppercase">Nama Pasien</label><p class="font-black text-slate-800">TN. SLAMET RAHARDJO</p></div>
+                                <div><label class="text-[10px] font-black text-slate-400 uppercase">Tgl Keluar</label><p class="font-black text-slate-800">01 Feb 2026</p></div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                                <div class="space-y-6">
+                                    <h4 class="text-xs font-black text-teal-600 uppercase flex items-center gap-2"><i class="fa-solid fa-notes-medical"></i> Diagnosa Utama</h4>
+                                    <div id="edsDiag" class="p-8 bg-white border-2 border-teal-500/10 rounded-[32px] text-xl font-black text-slate-800 shadow-sm">
+                                        J18.9 - PNEUMONIA, UNSPECIFIED
+                                    </div>
+                                    <h4 class="text-xs font-black text-blue-600 uppercase mt-4 flex items-center gap-2"><i class="fa-solid fa-clipboard-list"></i> Ringkasan Temuan</h4>
+                                    <textarea class="w-full p-4 bg-slate-50 border-none rounded-2xl h-32 focus:ring-2 focus:ring-teal-500 outline-none text-sm" placeholder="Input temuan klinis..."></textarea>
+                                </div>
+                                <div class="space-y-6">
+                                    <h4 class="text-xs font-black text-orange-600 uppercase flex items-center gap-2"><i class="fa-solid fa-pills"></i> Terapi Saat Pulang</h4>
+                                    <div class="card-ui overflow-hidden text-xs">
+                                        <table class="w-full text-left">
+                                            <thead class="bg-slate-50 font-black text-slate-400 uppercase">
+                                                <tr><th class="p-4">Obat</th><th class="p-4">Dosis</th><th class="p-4">Aturan</th></tr>
+                                            </thead>
+                                            <tbody class="font-bold divide-y divide-slate-50 text-slate-700">
+                                                <tr><td class="p-4">Amoxicillin 500mg</td><td class="p-4">1 Tab</td><td class="p-4">3 x 1 Hari</td></tr>
+                                                <tr><td class="p-4">Paracetamol 500mg</td><td class="p-4">1 Tab</td><td class="p-4">K/P (Nyeri)</td></tr>
+                                            </tbody>
+                                        </table>
+                                        <button class="w-full p-3 bg-slate-50 text-[10px] font-black text-teal-600 border-t">+ TAMBAH TERAPI</button>
+                                    </div>
+                                    <button onclick="saveEds()" class="w-full py-5 bg-teal-600 text-white rounded-[24px] font-black text-lg shadow-xl shadow-teal-900/10 hover:bg-teal-700 transition-all active:scale-95">
+                                        FINALISASI & SIMPAN RINGKASAN
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-master" class="hidden-section animate-fade space-y-6">
+                    <div class="flex justify-between items-end">
+                        <h3 class="text-xl font-black text-slate-800">Data Master Pasien</h3>
+                        <button class="bg-teal-600 text-white px-6 py-3 rounded-2xl font-black text-xs shadow-lg shadow-teal-900/10">+ Registrasi Pasien Baru</button>
+                    </div>
+                    <div class="card-ui overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100">
+                                <tr>
+                                    <th class="px-8 py-5">No. RM</th>
+                                    <th class="px-8 py-5">Nama Lengkap</th>
+                                    <th class="px-8 py-5">Jenis Kelamin</th>
+                                    <th class="px-8 py-5">Alamat</th>
+                                    <th class="px-8 py-5">Status Terakhir</th>
+                                    <th class="px-8 py-5 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="masterTable" class="text-sm font-bold text-slate-700 divide-y divide-slate-50">
+                                </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="successModal" class="fixed inset-0 bg-teal-900/80 backdrop-blur-md hidden items-center justify-center z-[700] p-6">
+        <div class="bg-white w-full max-w-sm rounded-[56px] p-12 text-center shadow-2xl animate-fade">
+            <div class="w-24 h-24 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-green-500/40">
+                <i class="fa-solid fa-check text-5xl"></i>
+            </div>
+            <h3 class="text-3xl font-black text-slate-800 mb-2">Registration Successful!</h3>
+            <p class="text-slate-400 text-sm font-medium mb-10 leading-relaxed px-2">Data ringkasan medis pasien telah berhasil disinkronkan ke sistem pusat.</p>
+            <div class="mb-10 p-8 bg-slate-50 rounded-[40px] border border-teal-50">
+                <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest mb-1">Medical Record Number</p>
+                <p class="text-5xl font-black text-teal-700 tracking-tighter">20-22-28</p>
+            </div>
+            <button onclick="closeModal()" class="w-full py-5 bg-teal-600 text-white rounded-3xl font-black text-lg hover:bg-teal-700 shadow-xl shadow-teal-900/20">Register another New Patient</button>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const MOCK_QUEUE = [
+            { pos: 'A-01', rm: '20-22-28', name: 'Tn. Slamet Rahardjo', unit: 'Poli Dalam', status: 'Menunggu' },
+            { pos: 'A-02', rm: '20-22-30', name: 'Ny. Siti Aminah', unit: 'Poli Anak', status: 'Diperiksa' },
+            { pos: 'B-01', rm: '20-22-45', name: 'Tn. Budi Cahyadi', unit: 'Poli Paru', status: 'Selesai' }
+        ];
+
+        const MOCK_MASTER = [
+            { rm: '20-22-28', name: 'Tn. Slamet Rahardjo', sex: 'Laki-laki', addr: 'Jakarta Selatan', status: 'Rawat Inap' },
+            { rm: '20-22-29', name: 'Ny. Anita Wijaya', sex: 'Perempuan', addr: 'Jakarta Barat', status: 'Discharged' }
+        ];
+
+        const USER_PROFILES = {
+            'dokter_budi': { name: 'Dr. Budi Santoso', role: 'Physician', menus: [
+                {id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie'},
+                {id: 'queue', label: 'Registration Queue', icon: 'fa-id-card-clip'},
+                {id: 'eds', label: 'Electronic DS', icon: 'fa-file-medical'},
+                {id: 'master', label: 'Master Data Patient', icon: 'fa-users-gear'}
+            ]}
+        };
+
+        // --- AUTH ---
+        document.getElementById('loginForm').onsubmit = (e) => {
+            e.preventDefault();
+            const u = document.getElementById('username').value;
+            if(USER_PROFILES[u]) {
+                document.getElementById('loginPage').classList.add('hidden-section');
+                document.getElementById('mainApp').classList.remove('hidden-section');
+                document.getElementById('uName').innerText = USER_PROFILES[u].name;
+                document.getElementById('uRole').innerText = USER_PROFILES[u].role;
+                document.getElementById('uInitial').innerText = USER_PROFILES[u].name.charAt(0);
+                renderSidebar(USER_PROFILES[u].menus);
+                renderTables();
+                switchView('dashboard', document.querySelector('#sidebarNav button'));
+            } else { alert('Gunakan user: dokter_budi'); }
+        };
+
+        // --- NAVIGATION ---
+        function renderSidebar(menus) {
+            const nav = document.getElementById('sidebarNav');
+            nav.innerHTML = menus.map(m => `
+                <button onclick="switchView('${m.id}', this)" class="w-full flex items-center gap-4 px-8 py-4 text-xs transition-all rounded-2xl opacity-60 hover:opacity-100 hover:bg-white/5">
+                    <i class="fa-solid ${m.icon} w-5"></i> <span>${m.label}</span>
+                </button>
+            `).join('');
+        }
+
+        function switchView(id, btn) {
+            document.querySelectorAll('#sidebarNav button').forEach(b => b.classList.remove('nav-active'));
+            btn.classList.add('nav-active');
+            
+            document.getElementById('viewTitle').innerText = btn.innerText;
+            const views = ['dashboard', 'queue', 'eds', 'master'];
+            views.forEach(v => document.getElementById('view-' + v).classList.add('hidden-section'));
+            document.getElementById('view-' + id).classList.remove('hidden-section');
+        }
+
+        // --- EDS LOGIC ---
+        function toggleLang(mode) {
+            const dt = document.getElementById('edsDiag');
+            const lM = document.getElementById('lMed');
+            const lP = document.getElementById('lPat');
+            if(mode === 'pat') {
+                dt.innerText = "INFEKSI PARU-PARU (PNEUMONIA)";
+                lP.className = "px-4 py-2 text-[10px] font-black bg-teal-600 text-white rounded-xl shadow-md";
+                lM.className = "px-4 py-2 text-[10px] font-black text-slate-400";
+            } else {
+                dt.innerText = "J18.9 - PNEUMONIA, UNSPECIFIED";
+                lM.className = "px-4 py-2 text-[10px] font-black bg-teal-600 text-white rounded-xl shadow-md";
+                lP.className = "px-4 py-2 text-[10px] font-black text-slate-400";
+            }
+        }
+
+        // --- TABLES ---
+        function renderTables() {
+            document.getElementById('queueTable').innerHTML = MOCK_QUEUE.map(q => `
+                <tr class="hover:bg-slate-50 transition-all group">
+                    <td class="px-8 py-5 text-teal-600 font-black">${q.pos}</td>
+                    <td class="px-8 py-5">${q.rm}</td>
+                    <td class="px-8 py-5">${q.name}</td>
+                    <td class="px-8 py-5">${q.unit}</td>
+                    <td class="px-8 py-5"><span class="px-3 py-1 bg-teal-50 text-teal-600 rounded-full text-[10px]">${q.status}</span></td>
+                    <td class="px-8 py-5 text-right"><button onclick="switchView('eds', document.querySelectorAll('#sidebarNav button')[2])" class="text-teal-600 hover:underline">Proses eDS</button></td>
+                </tr>
+            `).join('');
+
+            document.getElementById('masterTable').innerHTML = MOCK_MASTER.map(m => `
+                <tr class="hover:bg-slate-50 transition-all">
+                    <td class="px-8 py-5 font-black text-slate-400">${m.rm}</td>
+                    <td class="px-8 py-5">${m.name}</td>
+                    <td class="px-8 py-5">${m.sex}</td>
+                    <td class="px-8 py-5">${m.addr}</td>
+                    <td class="px-8 py-5"><span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-[10px]">${m.status}</span></td>
+                    <td class="px-8 py-5 text-right"><i class="fa-solid fa-ellipsis text-slate-300"></i></td>
+                </tr>
+            `).join('');
+        }
+
+        function saveEds() { document.getElementById('successModal').classList.replace('hidden', 'flex'); }
+        function closeModal() { document.getElementById('successModal').classList.replace('flex', 'hidden'); switchView('dashboard', document.querySelectorAll('#sidebarNav button')[0]); }
+        setInterval(() => { document.getElementById('clock').innerText = new Date().toLocaleTimeString('id-ID'); }, 1000);
+    </script>
+</body>
+</html>
